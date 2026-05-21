@@ -1,0 +1,376 @@
+<%- include('partials/head') %>
+
+<!-- Cyberpunk Futuristic Loading Screen -->
+<div id="loader" class="loader-overlay">
+  <div class="loader-content">
+    <div class="loader-header">
+      <span class="pulse-dot"></span>
+      <span class="loader-title">SYSTEM INTRUSION IN PROGRESS...</span>
+    </div>
+    <div class="loader-glitch" data-text="ABS.CORE">ABS.CORE</div>
+    <div class="loader-bar-container">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loader-logs" id="loader-logs">
+      <div class="loader-log-line">[SYS] BOOTING SYSTEM CONSOLE...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Cursor Follower -->
+<div id="cursor-orb" class="cursor-orb"></div>
+
+<!-- Interactive Tech Grid Canvas Backdrop -->
+<canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+<!-- Navbar -->
+<%- include('partials/navbar') %>
+
+<!-- Main Wrapper -->
+<main class="main-wrapper">
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-cyber-grid">
+        <div class="hero-content reveal-on-scroll">
+          <div class="cyber-badge">
+            <span class="badge-dot"></span>
+            <span class="badge-text">STATUS: AVAILABLE FOR ARCHITECTING SYSTEMS</span>
+          </div>
+          
+          <h1 class="hero-title">
+            <span class="title-sub">HELLO WORLD, I AM</span>
+            <span class="title-main text-glitch" data-text="<%= portfolio.name %>"><%= portfolio.name %></span>
+          </h1>
+          
+          <h2 class="hero-subtitle">
+            <span class="neon-green">&lt;</span>
+            <span class="typewriter-text"><%= portfolio.role %></span>
+            <span class="neon-green">/&gt;</span>
+          </h2>
+          
+          <p class="hero-description">
+            <%= portfolio.short_bio %>
+          </p>
+          
+          <div class="hero-actions">
+            <a href="#contact" class="btn-cyber btn-primary">
+              <span class="btn-inner">
+                <i data-lucide="terminal" class="btn-icon"></i> Initiate Contact
+              </span>
+            </a>
+            <a href="<%= portfolio.cv_url %>" class="btn-cyber btn-secondary" download>
+              <span class="btn-inner">
+                <i data-lucide="download" class="btn-icon"></i> Download CV
+              </span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="hero-visual reveal-on-scroll delay-1">
+          <div class="cyber-cube-container">
+            <div class="cyber-cube">
+              <div class="cube-face face-front">ABS</div>
+              <div class="cube-face face-back">SECURE</div>
+              <div class="cube-face face-left">FINTECH</div>
+              <div class="cube-face face-right">ERP</div>
+              <div class="cube-face face-top">SPEED</div>
+              <div class="cube-face face-bottom">CODE</div>
+            </div>
+            <div class="glowing-ring"></div>
+            <div class="glowing-ring secondary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator">
+      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+      <span class="scroll-text">SYSTEMS DISCLOSURE</span>
+    </div>
+  </section>
+
+  <!-- ABOUT ME SECTION -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <h2 class="section-title">
+          <span class="title-number">01.</span> About Me
+        </h2>
+        <div class="section-line"></div>
+      </div>
+      
+      <div class="about-grid">
+        <div class="about-text-content reveal-on-scroll">
+          
+          <% if (portfolio.profile_photo) { %>
+          <div class="profile-photo-wrapper reveal-on-scroll">
+            <div class="profile-photo-frame">
+              <img src="<%= portfolio.profile_photo %>" alt="<%= portfolio.name %>" class="profile-photo-img" onerror="this.src='https://placehold.co/280x280/0b0b0f/00ff66?text=ABS'">
+              <div class="photo-scan-line"></div>
+              <div class="photo-corner tl"></div>
+              <div class="photo-corner tr"></div>
+              <div class="photo-corner bl"></div>
+              <div class="photo-corner br"></div>
+            </div>
+            <div class="photo-label">[ IDENTITY_CONFIRMED ]</div>
+          </div>
+          <% } %>
+
+          <p class="about-p">
+            <%= portfolio.about_text %>
+          </p>
+          
+          <div class="about-cyber-specs">
+            <div class="spec-card">
+              <div class="spec-icon-wrapper neon-green-border">
+                <i data-lucide="activity" class="spec-icon neon-green-text"></i>
+              </div>
+              <div class="spec-info">
+                <h4>99.9% Uptime</h4>
+                <p>Arsitektur sistem tangguh dengan toleransi kesalahan tinggi.</p>
+              </div>
+            </div>
+            <div class="spec-card">
+              <div class="spec-icon-wrapper neon-purple-border">
+                <i data-lucide="shield-check" class="spec-icon neon-purple-text"></i>
+              </div>
+              <div class="spec-info">
+                <h4>Fintech Security</h4>
+                <p>Enkripsi end-to-end dengan standardisasi keamanan ketat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-stats-panel reveal-on-scroll delay-1">
+          <div class="terminal-panel">
+            <div class="terminal-header">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="terminal-title">SYS_STATS.EXE</span>
+            </div>
+            <div class="terminal-body">
+              <div class="stat-line"><span class="terminal-prompt">$</span> cat profile.log</div>
+              <div class="stat-line output">Developer_Name: Aditya Bayu Santoso</div>
+              <div class="stat-line output">Operational_Status: Deploying Core Infrastructure</div>
+              <div class="stat-line output">Specialization_Index: Fintech & POS Enterprise Systems</div>
+              <div class="stat-line output">System_Latency: 0.04ms (Highly Optimized)</div>
+              <div class="stat-line"><span class="terminal-prompt">$</span> list services --active</div>
+              <div class="stat-line output neon-green-text">> WEB_FRONTEND_ENGINE [RUNNING]</div>
+              <div class="stat-line output neon-green-text">> ENTERPRISE_ERP_BACKEND [RUNNING]</div>
+              <div class="stat-line output neon-green-text">> FINANCIAL_ROUTING_SERVICE [RUNNING]</div>
+              <div class="stat-line output neon-purple-text">> HYBRID_MOBILE_APPLICATION [STANDBY]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="skills-section">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <h2 class="section-title">
+          <span class="title-number">02.</span> Core Skills
+        </h2>
+        <div class="section-line"></div>
+      </div>
+      
+      <div class="skills-grid">
+        <% 
+        // Define map icons for categories
+        const categoryIcons = {
+          "Frontend": "layout",
+          "Backend": "server",
+          "UI/UX": "figma",
+          "Mobile Development": "smartphone",
+          "Fintech Systems": "wallet",
+          "ERP & POS Development": "database"
+        };
+        
+        Object.keys(portfolio.skills).forEach((category, idx) => { 
+          const icon = categoryIcons[category] || "code";
+        %>
+          <div class="skill-category-card reveal-on-scroll delay-<%= idx % 3 %>">
+            <div class="card-border-glow"></div>
+            <div class="skill-card-header">
+              <div class="skill-icon-box">
+                <i data-lucide="<%= icon %>" class="skill-category-icon"></i>
+              </div>
+              <h3 class="skill-category-title"><%= category %></h3>
+            </div>
+            <div class="skill-items-list">
+              <% portfolio.skills[category].forEach(skill => { %>
+                <div class="skill-badge-item">
+                  <span class="skill-dot"></span>
+                  <span class="skill-name"><%= skill %></span>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <h2 class="section-title">
+          <span class="title-number">03.</span> Projects Portfolio
+        </h2>
+        <div class="section-line"></div>
+      </div>
+      
+      <div class="projects-grid">
+        <% portfolio.projects.forEach((project, idx) => { %>
+          <article class="project-card reveal-on-scroll delay-<%= idx % 2 %>">
+            <div class="project-media">
+              <% if (project.image) { %>
+                <img src="<%= project.image %>" alt="<%= project.title %>" class="project-img" loading="lazy" onerror="this.src='https://placehold.co/600x400/0b0b0f/00ff66?text=ABS.CORE+SYSTEMS'">
+              <% } else { %>
+                <div class="project-img-placeholder">
+                  <i data-lucide="monitor" class="placeholder-icon"></i>
+                  <span>ABS PREVIEW CORE</span>
+                </div>
+              <% } %>
+              <div class="project-category-pill"><%= project.category %></div>
+            </div>
+            
+            <div class="project-details">
+              <h3 class="project-title"><%= project.title %></h3>
+              <p class="project-description"><%= project.description %></p>
+              
+              <div class="project-tech-stack">
+                <% project.tech.forEach(t => { %>
+                  <span class="tech-badge"><%= t %></span>
+                <% }) %>
+              </div>
+              
+              <div class="project-links">
+                <% if (project.demo_url) { %>
+                  <a href="<%= project.demo_url %>" target="_blank" rel="noopener noreferrer" class="project-link-btn primary">
+                    <i data-lucide="external-link" class="link-icon"></i> Live Demo
+                  </a>
+                <% } %>
+                <% if (project.github_url) { %>
+                  <a href="<%= project.github_url %>" target="_blank" rel="noopener noreferrer" class="project-link-btn secondary">
+                    <i data-lucide="github" class="link-icon"></i> Code Source
+                  </a>
+                <% } %>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <section id="experience" class="experience-section">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <h2 class="section-title">
+          <span class="title-number">04.</span> Professional Journey
+        </h2>
+        <div class="section-line"></div>
+      </div>
+      
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+        
+        <% portfolio.experience.forEach((exp, idx) => { %>
+          <div class="timeline-item reveal-on-scroll <%= idx % 2 === 0 ? 'left' : 'right' %>">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-period"><%= exp.period %></div>
+              <h3 class="timeline-role"><%= exp.role %></h3>
+              <h4 class="timeline-company"><%= exp.company %></h4>
+              <p class="timeline-desc"><%= exp.description %></p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <h2 class="section-title">
+          <span class="title-number">05.</span> Establish Comm
+        </h2>
+        <div class="section-line"></div>
+      </div>
+      
+      <div class="contact-grid">
+        <div class="contact-text reveal-on-scroll">
+          <h3 class="contact-heading">Hubungi Sistem Gateway</h3>
+          <p class="contact-desc">
+            Punya proyek teknologi finansial berskala besar, butuh audit arsitektur sistem ERP & POS, atau ingin berkolaborasi membangun aplikasi mobile modern? Jalur transmisi aman saya selalu terbuka untuk menerima transmisi ide Anda.
+          </p>
+          
+          <div class="status-box">
+            <div class="status-grid">
+              <div class="status-item">
+                <span class="status-label">PING</span>
+                <span class="status-value neon-green-text">14ms [STABLE]</span>
+              </div>
+              <div class="status-item">
+                <span class="status-label">ENCRYPTION</span>
+                <span class="status-value neon-purple-text">SSL/AES-256</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-methods reveal-on-scroll delay-1">
+          <a href="mailto:<%= portfolio.contacts.email %>" class="contact-button-card">
+            <div class="contact-btn-icon-box email-color">
+              <i data-lucide="mail"></i>
+            </div>
+            <div class="contact-btn-info">
+              <span class="contact-btn-label">TRANSMIT EMAIL</span>
+              <span class="contact-btn-val"><%= portfolio.contacts.email %></span>
+            </div>
+            <i data-lucide="arrow-right" class="contact-arrow"></i>
+          </a>
+          
+          <a href="https://wa.me/<%= portfolio.contacts.whatsapp.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener noreferrer" class="contact-button-card">
+            <div class="contact-btn-icon-box whatsapp-color">
+              <i data-lucide="message-square"></i>
+            </div>
+            <div class="contact-btn-info">
+              <span class="contact-btn-label">SECURE CHAT (WHATSAPP)</span>
+              <span class="contact-btn-val"><%= portfolio.contacts.whatsapp %></span>
+            </div>
+            <i data-lucide="arrow-right" class="contact-arrow"></i>
+          </a>
+          
+          <div class="social-channels-card">
+            <span class="social-channels-title">SOCIAL INFRASTRUCTURE CHANNELS</span>
+            <div class="social-btn-grid">
+              <a href="<%= portfolio.contacts.linkedin %>" target="_blank" rel="noopener noreferrer" class="social-icon-btn linkedin-color" aria-label="LinkedIn Profile">
+                <i data-lucide="linkedin"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="<%= portfolio.contacts.instagram %>" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram-color" aria-label="Instagram Profile">
+                <i data-lucide="instagram"></i>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>

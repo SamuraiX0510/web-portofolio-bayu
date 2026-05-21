@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABS.SYS // CONTROL CENTER</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-dashboard-body">
+  
+  <!-- Notification Panel -->
+  <div id="toast" class="toast-notification">
+    <i data-lucide="info" class="toast-icon"></i>
+    <span id="toast-message" class="toast-text">Sistem diinisialisasi</span>
+  </div>
+
+  <header class="admin-header">
+    <div class="admin-header-container">
+      <div class="admin-brand">
+        <span class="brand-decor">[ABS_SYS]</span>
+        <h1>OVERRIDE CONSOLE</h1>
+      </div>
+      <div class="admin-session-info">
+        <span class="user-badge">
+          <i data-lucide="shield" class="badge-icon"></i>
+          <span>Operator: <%= username %></span>
+        </span>
+        <a href="<%= adminRoute %>/logout" class="btn-admin-logout">
+          <i data-lucide="log-out"></i> Log Out
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-main-container">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <nav class="admin-tabs-nav">
+        <button class="admin-tab-btn active" data-tab="tab-general">
+          <i data-lucide="sliders-horizontal"></i> General Profile
+        </button>
+        <button class="admin-tab-btn" data-tab="tab-skills">
+          <i data-lucide="code-2"></i> Core Skills
+        </button>
+        <button class="admin-tab-btn" data-tab="tab-projects">
+          <i data-lucide="briefcase"></i> Projects Manager
+        </button>
+        <button class="admin-tab-btn" data-tab="tab-experience">
+          <i data-lucide="milestone"></i> Experience Flow
+        </button>
+        <button class="admin-tab-btn" data-tab="tab-contacts">
+          <i data-lucide="contact-2"></i> Social & Contact
+        </button>
+      </nav>
+      
+      <div class="admin-quick-stats">
+        <h3>SYS_HEALTH_CHECK</h3>
+        <div class="sys-health-grid">
+          <div class="health-item">
+            <span>DATABASE:</span>
+            <span class="health-val text-green">CONNECTED</span>
+          </div>
+          <div class="health-item">
+            <span>RECORDS:</span>
+            <span class="health-val text-purple">OK</span>
+          </div>
+          <div class="health-item">
+            <span>UPLOADS:</span>
+            <span class="health-val text-green">WRITEABLE</span>
+          </div>
+        </div>
+      </div>
+      
+      <a href="/" class="btn-view-live" target="_blank">
+        <i data-lucide="external-link"></i> Lihat Website Live
+      </a>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="admin-content-panel">
+      
+      <!-- GENERAL TAB -->
+      <section id="tab-general" class="admin-tab-content active">
+        <div class="panel-header">
+          <h2>Profil Umum & Biodata</h2>
+          <p>Kelola data identitas hero, deskripsi bio singkat, serta unduhan resume.</p>
+        </div>
+        
+        <form id="form-general" class="admin-form">
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="profile-name" class="admin-label">Nama Lengkap</label>
+              <input type="text" id="profile-name" name="name" class="admin-input" value="<%= portfolio.name %>" required>
+            </div>
+            <div class="form-group">
+              <label for="profile-role" class="admin-label">Jabatan/Peran Utama</label>
+              <input type="text" id="profile-role" name="role" class="admin-input" value="<%= portfolio.role %>" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="profile-short-bio" class="admin-label">Bio Singkat (Hero Section)</label>
+            <textarea id="profile-short-bio" name="short_bio" class="admin-textarea" rows="2" required><%= portfolio.short_bio %></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="profile-about-text" class="admin-label">Deskripsi Diri Lengkap (About Section)</label>
+            <textarea id="profile-about-text" name="about_text" class="admin-textarea" rows="6" required><%= portfolio.about_text %></textarea>
+          </div>
+          
+          <!-- FOTO PROFIL -->
+          <div class="form-group">
+            <label class="admin-label">Foto Profil (Ditampilkan di About Section)</label>
+            <div class="profile-photo-admin-wrapper">
+              <div class="profile-photo-preview-box">
+                <img id="profile-photo-preview" src="<%= portfolio.profile_photo || '' %>" alt="Preview Foto" onerror="this.src='https://placehold.co/120x120/0b0b0f/00ff66?text=PHOTO'" class="profile-photo-preview-img">
+              </div>
+              <div class="profile-photo-controls">
+                <div class="file-uploader-box">
+                  <input type="text" id="profile-photo-url" name="profile_photo" class="admin-input" value="<%= portfolio.profile_photo || '' %>" placeholder="/uploads/foto.jpg">
+                  <div class="upload-btn-wrapper">
+                    <button type="button" class="btn-admin-secondary">Upload Foto</button>
+                    <input type="file" class="hidden-file-input" id="upload-profile-photo" accept="image/*">
+                  </div>
+                </div>
+                <p class="admin-hint">Format: JPG, PNG, WEBP. Maks 5MB. Foto akan ditampilkan di section About Me.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="profile-cv-url" class="admin-label">URL Berkas Resume (CV)</label>
+            <div class="file-uploader-box">
+              <input type="text" id="profile-cv-url" name="cv_url" class="admin-input" value="<%= portfolio.cv_url %>" required>
+              <div class="upload-btn-wrapper">
+                <button type="button" class="btn-admin-secondary">Pilih PDF</button>
+                <input type="file" class="hidden-file-input" id="upload-cv-file" accept=".pdf">
+              </div>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-admin-save">
+            <i data-lucide="save"></i> Simpan Profil Umum
+          </button>
+        </form>
+      </section>
+
+      <!-- SKILLS TAB -->
+      <section id="tab-skills" class="admin-tab-content">
+        <div class="panel-header-action">
+          <div class="panel-header">
+            <h2>Kombinasi Keahlian Inti</h2>
+            <p>Tambah, hapus, atau ubah kategori dan tag skill sesuai keahlianmu.</p>
+          </div>
+          <button type="button" id="btn-add-skill-category" class="btn-admin-action">
+            <i data-lucide="plus-circle"></i> Tambah Kategori
+          </button>
+        </div>
+
+        <div class="skills-manager-grid" id="skills-dynamic-grid">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <button type="button" class="btn-admin-save" id="btn-save-skills" style="margin-top: 2rem;">
+          <i data-lucide="save"></i> Simpan Semua Keahlian
+        </button>
+      </section>
+
+      <!-- PROJECTS TAB -->
+      <section id="tab-projects" class="admin-tab-content">
+        <div class="panel-header-action">
+          <div class="panel-header">
+            <h2>Manajer Portofolio Project</h2>
+            <p>Tambah, sunting, atau hapus item proyek-proyek modern startup Anda.</p>
+          </div>
+          <button type="button" id="btn-add-project" class="btn-admin-action">
+            <i data-lucide="plus-circle"></i> Tambah Project Baru
+          </button>
+        </div>
+
+        <!-- Project Editor Form Modal-like card -->
+        <div id="project-editor-box" class="project-editor-card hidden">
+          <h3 id="editor-project-title">Sunting Detail Project</h3>
+          <form id="form-project" class="admin-form">
+            <input type="hidden" id="project-edit-index" value="-1">
+            <input type="hidden" id="project-edit-id" value="">
+            
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="project-title" class="admin-label">Judul Project</label>
+                <input type="text" id="project-title" class="admin-input" required placeholder="Contoh: Nexus ERP">
+              </div>
+              <div class="form-group">
+                <label for="project-category" class="admin-label">Kategori Sistem</label>
+                <select id="project-category" class="admin-select" required>
+                  <option value="Frontend">Frontend</option>
+                  <option value="Backend">Backend</option>
+                  <option value="UI/UX">UI/UX</option>
+                  <option value="Mobile Development">Mobile Development</option>
+                  <option value="Fintech Systems">Fintech Systems</option>
+                  <option value="ERP & POS Development">ERP & POS Development</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="project-description" class="admin-label">Deskripsi Detil Project</label>
+              <textarea id="project-description" class="admin-textarea" rows="3" required placeholder="Tuliskan latar belakang dan dampak sistem..."></textarea>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="project-image" class="admin-label">Path File Preview Image</label>
+                <div class="file-uploader-box">
+                  <input type="text" id="project-image" class="admin-input" placeholder="/uploads/gambar.png" required>
+                  <div class="upload-btn-wrapper">
+                    <button type="button" class="btn-admin-secondary">Upload</button>
+                    <input type="file" class="hidden-file-input" id="upload-project-image" accept="image/*">
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="project-tech" class="admin-label">Teknologi Tersemat (pisahkan koma)</label>
+                <input type="text" id="project-tech" class="admin-input" placeholder="Node.js, Redis, React.js" required>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="project-demo" class="admin-label">URL Demo Aplikasi</label>
+                <input type="url" id="project-demo" class="admin-input" placeholder="https://linkdemo.com">
+              </div>
+              <div class="form-group">
+                <label for="project-github" class="admin-label">URL Repositori GitHub</label>
+                <input type="url" id="project-github" class="admin-input" placeholder="https://github.com/akun/repo">
+              </div>
+            </div>
+
+            <div class="editor-buttons">
+              <button type="submit" class="btn-admin-save-inline">Simpan Perubahan Project</button>
+              <button type="button" id="btn-cancel-project" class="btn-admin-cancel">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Project Grid List -->
+        <div class="admin-projects-list" id="projects-list-container">
+          <% portfolio.projects.forEach((project, index) => { %>
+            <div class="admin-project-item-card" data-index="<%= index %>">
+              <div class="project-item-img">
+                <img src="<%= project.image %>" alt="" onerror="this.src='https://placehold.co/100x100/0b0b0f/00ff66?text=ABS'">
+              </div>
+              <div class="project-item-info">
+                <h4><%= project.title %></h4>
+                <span class="project-item-cat"><%= project.category %></span>
+                <p class="project-item-desc"><%= project.description.substring(0, 100) %>...</p>
+              </div>
+              <div class="project-item-actions">
+                <button class="btn-item-edit" onclick="editProject(<%= index %>)">
+                  <i data-lucide="edit"></i> Sunting
+                </button>
+                <button class="btn-item-delete" onclick="deleteProject(<%= index %>)">
+                  <i data-lucide="trash-2"></i> Hapus
+                </button>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE TAB -->
+      <section id="tab-experience" class="admin-tab-content">
+        <div class="panel-header-action">
+          <div class="panel-header">
+            <h2>Aliran Perjalanan Karir (Experience Flow)</h2>
+            <p>Kelola daftar sejarah institusi tempat Anda berkarir profesional.</p>
+          </div>
+          <button type="button" id="btn-add-experience" class="btn-admin-action">
+            <i data-lucide="plus-circle"></i> Tambah Journey Baru
+          </button>
+        </div>
+
+        <!-- Experience Form Modal-like card -->
+        <div id="experience-editor-box" class="project-editor-card hidden">
+          <h3 id="editor-experience-title">Sunting Detail Journey</h3>
+          <form id="form-experience" class="admin-form">
+            <input type="hidden" id="experience-edit-index" value="-1">
+            
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="exp-period" class="admin-label">Periode Waktu Kerja</label>
+                <input type="text" id="exp-period" class="admin-input" required placeholder="Contoh: 2024 - Sekarang">
+              </div>
+              <div class="form-group">
+                <label for="exp-role" class="admin-label">Jabatan (Role)</label>
+                <input type="text" id="exp-role" class="admin-input" required placeholder="Contoh: Lead Software Architect">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="exp-company" class="admin-label">Nama Perusahaan / Institusi</label>
+              <input type="text" id="exp-company" class="admin-input" required placeholder="Contoh: Cybernetika Lab">
+            </div>
+
+            <div class="form-group">
+              <label for="exp-description" class="admin-label">Deskripsi Pekerjaan & Kontribusi</label>
+              <textarea id="exp-description" class="admin-textarea" rows="4" required placeholder="Jelaskan peran kerja dan pencapaian krusial Anda..."></textarea>
+            </div>
+
+            <div class="editor-buttons">
+              <button type="submit" class="btn-admin-save-inline">Simpan Journey</button>
+              <button type="button" id="btn-cancel-experience" class="btn-admin-cancel">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Experience Items List -->
+        <div class="admin-projects-list" id="experience-list-container">
+          <% portfolio.experience.forEach((exp, index) => { %>
+            <div class="admin-project-item-card" data-index="<%= index %>">
+              <div class="project-item-info no-img">
+                <h4><%= exp.role %></h4>
+                <span class="project-item-cat"><%= exp.company %> | <%= exp.period %></span>
+                <p class="project-item-desc"><%= exp.description %></p>
+              </div>
+              <div class="project-item-actions">
+                <button class="btn-item-edit" onclick="editExperience(<%= index %>)">
+                  <i data-lucide="edit"></i> Sunting
+                </button>
+                <button class="btn-item-delete" onclick="deleteExperience(<%= index %>)">
+                  <i data-lucide="trash-2"></i> Hapus
+                </button>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </section>
+
+      <!-- CONTACTS TAB -->
+      <section id="tab-contacts" class="admin-tab-content">
+        <div class="panel-header">
+          <h2>Saluran Komunikasi Utama</h2>
+          <p>Sunting alamat tautan surel, nomor whatsapp, dan jejaring sosial Anda.</p>
+        </div>
+        
+        <form id="form-contacts" class="admin-form">
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="contact-email" class="admin-label">Email Transmisi</label>
+              <input type="email" id="contact-email" name="email" class="admin-input" value="<%= portfolio.contacts.email %>" required placeholder="email@contoh.com">
+            </div>
+            <div class="form-group">
+              <label for="contact-whatsapp" class="admin-label">WhatsApp Secure Connect</label>
+              <input type="text" id="contact-whatsapp" name="whatsapp" class="admin-input" value="<%= portfolio.contacts.whatsapp %>" required placeholder="+628xxxxxxxx">
+            </div>
+          </div>
+          
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="contact-instagram" class="admin-label">Tautan Instagram</label>
+              <input type="url" id="contact-instagram" name="instagram" class="admin-input" value="<%= portfolio.contacts.instagram %>" required placeholder="https://instagram.com/username">
+            </div>
+            <div class="form-group">
+              <label for="contact-linkedin" class="admin-label">Tautan LinkedIn</label>
+              <input type="url" id="contact-linkedin" name="linkedin" class="admin-input" value="<%= portfolio.contacts.linkedin %>" required placeholder="https://linkedin.com/in/username">
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-admin-save">
+            <i data-lucide="save"></i> Simpan Saluran Kontak
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Passing the raw portfolio JSON data to client-side JS safely -->
+  <script>
+    window.portfolioData = <%- JSON.stringify(portfolio) %>;
+    window.adminRoute = "<%= adminRoute %>";
+  </script>
+
+  <!-- Dashboard Script -->
+  <script src="/js/admin.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

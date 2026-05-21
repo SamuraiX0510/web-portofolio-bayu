@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABS // SYSTEM SECURE AUTHENTICATION</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;900&family=Outfit:wght@300;400;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+  <div id="cursor-orb" class="cursor-orb"></div>
+
+  <div class="login-wrapper">
+    <div class="login-panel">
+      <div class="login-header">
+        <div class="cyber-header-accent"></div>
+        <div class="login-logo">
+          <span class="neon-purple">&lt;</span>ABS<span class="neon-green">.SYS_SECURE</span><span class="neon-purple">/&gt;</span>
+        </div>
+        <p class="login-subtitle">OTORISASI KONSOL UTAMA ADMIN</p>
+      </div>
+
+      <div class="login-body">
+        <% if (error) { %>
+          <div class="terminal-alert alert-error">
+            <i data-lucide="shield-alert" class="alert-icon"></i>
+            <div class="alert-content">
+              <span class="alert-title">SECURITY EXCEPTION:</span>
+              <span class="alert-desc"><%= error %></span>
+            </div>
+          </div>
+        <% } else { %>
+          <div class="terminal-alert alert-info">
+            <i data-lucide="shield-check" class="alert-icon"></i>
+            <div class="alert-content">
+              <span class="alert-title">SECURITY GATEWAY ACTIVE</span>
+              <span class="alert-desc">Sistem memantau dan mencatat seluruh upaya login.</span>
+            </div>
+          </div>
+        <% } %>
+
+        <form action="<%= adminRoute %>/login" method="POST" class="login-form">
+          <div class="input-cyber-group">
+            <label for="username" class="cyber-label">
+              <span class="label-prompt">></span> USER_IDENTIFIER
+            </label>
+            <div class="input-cyber-wrapper">
+              <i data-lucide="user" class="input-icon"></i>
+              <input type="text" id="username" name="username" class="input-cyber" placeholder="Ketik identifier admin..." required autocomplete="off">
+            </div>
+          </div>
+
+          <div class="input-cyber-group">
+            <label for="password" class="cyber-label">
+              <span class="label-prompt">></span> ACCESS_PASSCODE
+            </label>
+            <div class="input-cyber-wrapper">
+              <i data-lucide="key-round" class="input-icon"></i>
+              <input type="password" id="password" name="password" class="input-cyber" placeholder="Ketik kode akses sandi..." required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-cyber-submit">
+            <span class="btn-submit-glow"></span>
+            <span class="btn-submit-text">INITIATE OVERRIDE</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="login-footer">
+        <span class="system-status"><span class="status-dot"></span> GATEWAY STATUS: INTERACTION STANDBY</span>
+        <a href="/" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Website Utama</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

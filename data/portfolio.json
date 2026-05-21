@@ -1,0 +1,140 @@
+{
+  "name": "Aditya Bayu Santoso",
+  "role": "Mahasiswa Universitas Gunadarma",
+  "short_bio": "Membangun sistem teknologi finansial berkinerja tinggi, arsitektur ERP terukur, dan antarmuka web interaktif dengan presisi maksimal.",
+  "about_text": "Saya adalah seorang Software Engineer yang berfokus pada pengembangan arsitektur sistem berskala besar. Dengan keahlian mendalam di bidang Fintech Systems, ERP & POS Development, serta performa Frontend yang optimal, saya membantu bisnis mentransformasikan ide kompleks menjadi produk digital berstandar industri global. Saya percaya bahwa performa, keamanan, dan keindahan estetika visual adalah kunci utama kesuksesan sebuah produk digital.",
+  "cv_url": "/uploads/CV_Aditya_Bayu_Santoso.pdf",
+  "skills": {
+    "Frontend": [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "HTML5 & Vanilla CSS",
+      "Vanilla JavaScript"
+    ],
+    "Backend": [
+      "Node.js (Express/NestJS)",
+      "Go (Golang)",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis"
+    ],
+    "UI/UX": [
+      "Figma",
+      "High-Fidelity Prototyping",
+      "User Journey Mapping",
+      "Wireframing"
+    ],
+    "Mobile Development": [
+      "React Native",
+      "Flutter",
+      "Mobile Security",
+      "Push Notification Architecture"
+    ],
+    "Fintech Systems": [
+      "Payment Gateway (Stripe, Midtrans)",
+      "PCI-DSS Security Compliance",
+      "E-Wallet Microservices",
+      "Dual-Entry Ledger Systems"
+    ],
+    "ERP & POS Development": [
+      "Multi-tenant Database Design",
+      "Real-time Inventory Tracking",
+      "Supply Chain Management Flow",
+      "Analytical Sales Dashboards"
+    ]
+  },
+  "projects": [
+    {
+      "id": "nexus-erp",
+      "title": "Nexus POS & Multi-Tenant ERP Core",
+      "category": "ERP & POS Development",
+      "description": "Sistem ERP dan Kasir (POS) berbasis Cloud dengan arsitektur multi-tenant, inventaris waktu nyata (real-time tracking), manajemen rantai pasok terintegrasi, dan dasbor analitik penjualan otomatis untuk retail skala menengah ke atas.",
+      "image": "/uploads/nexus_erp_mockup.png",
+      "tech": [
+        "Node.js",
+        "PostgreSQL",
+        "React.js",
+        "Redis",
+        "WebSockets"
+      ],
+      "demo_url": "https://nexus-erp-demo.example.com",
+      "github_url": "https://github.com/adityabayu/nexus-erp-core"
+    },
+    {
+      "id": "aetherpay-fintech",
+      "title": "AetherPay Secure Gateway",
+      "category": "Fintech Systems",
+      "description": "Gerbang pembayaran (payment gateway) dengan kemampuan throughput tinggi, enkripsi end-to-end berstandar militer (AES/RSA), rekonsiliasi transaksi otomatis, dan mitigasi fraud berbasis algoritma prediktif.",
+      "image": "/uploads/aetherpay_mockup.png",
+      "tech": [
+        "Go (Golang)",
+        "PostgreSQL",
+        "gRPC",
+        "Docker",
+        "RabbitMQ"
+      ],
+      "demo_url": "https://aetherpay-fintech.example.com",
+      "github_url": "https://github.com/adityabayu/aetherpay-gateway"
+    },
+    {
+      "id": "hyperion-wallet",
+      "title": "Hyperion Crypto & Fiat E-Wallet",
+      "category": "Mobile Development",
+      "description": "Aplikasi dompet digital cross-platform yang mendukung transaksi fiat dan kripto, terintegrasi dengan autentikasi biometrik tingkat lanjut, grafik portofolio real-time, dan push notification instan.",
+      "image": "/uploads/hyperion_wallet_mockup.png",
+      "tech": [
+        "React Native",
+        "TypeScript",
+        "NestJS",
+        "MongoDB",
+        "Firebase"
+      ],
+      "demo_url": "https://hyperion-wallet.example.com",
+      "github_url": "https://github.com/adityabayu/hyperion-wallet"
+    },
+    {
+      "id": "chronos-dashboard",
+      "title": "Chronos Futuristic UI System",
+      "category": "Frontend",
+      "description": "Sistem desain antarmuka dasbor interaktif dengan efek glassmorphism, visualisasi data real-time, performa rendering secepat kilat (99+ Lighthouse Score), dan animasi micro-interactions berbasis Vanilla CSS.",
+      "image": "/uploads/chronos_ui_mockup.png",
+      "tech": [
+        "HTML5",
+        "Vanilla CSS",
+        "Vanilla JS",
+        "SVG Icons",
+        "Lighthouse Optimized"
+      ],
+      "demo_url": "https://chronos-ui.example.com",
+      "github_url": "https://github.com/adityabayu/chronos-ui"
+    }
+  ],
+  "experience": [
+    {
+      "period": "2024 - Sekarang",
+      "role": "Lead Systems Architect",
+      "company": "Cybernetika Fintech Lab",
+      "description": "Memimpin tim teknik dalam merancang infrastruktur pembayaran terdistribusi mikro, meningkatkan throughput transaksi sebesar 150%, dan menerapkan standar keamanan data transaksi yang ketat."
+    },
+    {
+      "period": "2022 - 2024",
+      "role": "Senior Backend & ERP Developer",
+      "company": "Megatech Solusindo",
+      "description": "Merancang dan mengimplementasikan modul database multi-tenant untuk sistem ERP retail nasional, mengoptimalkan query database yang memotong waktu sinkronisasi stok hingga 60%."
+    },
+    {
+      "period": "2020 - 2022",
+      "role": "Full Stack Engineer",
+      "company": "Spark Digital Studio",
+      "description": "Mendevelop puluhan aplikasi mobile dan web berkinerja tinggi untuk klien startup, merancang antarmuka pengguna interaktif, serta mengintegrasikan API pihak ketiga secara aman."
+    }
+  ],
+  "contacts": {
+    "email": "adityabayu752@gmail.com",
+    "whatsapp": "+6289676477424",
+    "instagram": "https://instagram.com/aditya_bayu_097",
+    "linkedin": "https://linkedin.com/in/aditya-bayu-santoso"
+  },
+  "profile_photo": "/uploads/imageFile-1779367386715-692820250.jpg"
+}

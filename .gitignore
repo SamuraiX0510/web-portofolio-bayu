@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment variables (JANGAN pernah push ke GitHub!)
+.env
+
+# Uploaded files (gunakan cloud storage untuk production)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
